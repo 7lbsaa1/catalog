@@ -1,0 +1,524 @@
+htmlDownloadCopy code<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسلسل كتالوج-حلبسة</title>
+    <!-- خط Cairo لدعم اللغة العربية بشكل جميل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* نظام الألوان */
+            --primary-color: #d4af37; /* لون ذهبي */
+            --primary-dark: #aa8c2c;
+            --bg-dark: #050505;
+            --bg-card: #121212;
+            --bg-hover: #1e1e1e;
+            --text-main: #ffffff;
+            --text-secondary: #a0a0a0;
+            --spacing-unit: 1rem;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* تنسيق عام */
+        a { text-decoration: none; color: inherit; transition: var(--transition-speed); }
+        ul { list-style: none; }
+        
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* الهيدر والقائمة */
+        header {
+            background: rgba(5, 5, 5, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            letter-spacing: -1px;
+        }
+
+        .nav-menu a {
+            margin-right: 1.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--primary-color);
+        }
+
+        /* القسم الرئيسي (Hero) */
+        .hero {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.1), var(--bg-dark)),
+                        url('https://occ-0-6661-55.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABdj3YErXiArrWEZhlzs7EyZNb0I1C60XuLJXq3UzHfSDSGoV2ZmVzEml2zWjjbK9Jo9nbSK9fJC-CHSLaUhgerMCUQV0f4Za67s1.webp?r=37a') center/cover no-repeat;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 700px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        /* قسم المشغل (Player) */
+        .player-section {
+            padding: 3rem 0;
+            background-color: var(--bg-card);
+            border-top: 1px solid #222;
+        }
+
+        /* إطار الفيديو الجميل */
+        .video-frame-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 0 0 2px rgba(212, 175, 55, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        /* تنسيق عنصر الفيديو */
+        video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain; /* لضمان ظهور الفيديو كاملاً بدون قص */
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .current-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* قائمة الحلقات */
+        .episodes-wrapper {
+            margin-top: 2rem;
+        }
+
+        .episodes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .ep-card {
+            background-color: var(--bg-hover);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .ep-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+            background-color: #2a2a2a;
+        }
+
+        .ep-card.active {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .ep-thumb {
+            height: 110px;
+            background-color: #000;
+            position: relative;
+        }
+
+        .ep-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .ep-card:hover .ep-thumb img { opacity: 1; }
+
+        .ep-info {
+            padding: 0.8rem;
+            text-align: center;
+        }
+
+        .ep-num { font-size: 0.8rem; color: var(--text-secondary); display: block; margin-bottom: 4px; }
+        .ep-name { font-weight: 700; font-size: 0.95rem; }
+
+        /* زر التحكم بالسرعة */
+        .speed-control {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: none; /* يظهر عند التحويم */
+        }
+        .video-frame-container:hover .speed-control { display: block; }
+
+        /* باقي الأقسام */
+        section { padding: 3rem 0; }
+        
+        .section-header {
+            border-right: 4px solid var(--primary-color);
+            padding-right: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .section-header h2 { font-size: 1.8rem; }
+
+        .cast-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .cast-item {
+            background: var(--bg-hover);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            width: 150px;
+            border: 1px solid #222;
+        }
+
+        .cast-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #333;
+            margin: 0 auto 10px;
+            object-fit: cover;
+        }
+
+        .cast-name { font-weight: bold; display: block; margin-bottom: 5px; }
+        .cast-role { color: var(--primary-color); font-size: 0.85rem; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #000;
+            color: #555;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+
+        /* استجابة الشاشة */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .episodes-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-menu { display: none; } /* يمكن إضافة قائمة هامبرغر في نسخة متقدمة */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">كتالوج</div>
+            <nav class="nav-menu">
+                <a href="#player" class="active">المشاهدة</a>
+                <a href="#story">القصة</a>
+                <a href="#cast">الطاقم</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>مسلسل كتالوج</h1>
+            <p>دراما عائلية تجمع بين الضحك والدموع، في رحلة الأبوة المفاجئة.</p>
+            <a href="#player" style="background:var(--primary-color); color:#000; padding:10px 25px; border-radius:5px; font-weight:bold;">ابدأ المشاهدة</a>
+        </div>
+    </div>
+
+    <!-- قسم المشغل والفيديو -->
+    <section id="player" class="player-section">
+        <div class="container">
+            
+            <div class="player-header">
+                <div class="current-title" id="ep-title-display">اختر حلقة للمشاهدة</div>
+                <div style="color: #888;">جودة عالية</div>
+            </div>
+
+            <!-- حاوية الفيديو (إطار جميل) -->
+            <div class="video-frame-container" id="video-wrapper">
+                <!-- زر تغيير السرعة -->
+                <div class="speed-control" id="speed-btn">1x السرعة</div>
+                
+                <!-- مكان الفيديو -->
+                <!-- سيقوم الجافاسكريبت بوضع وسم <video> هنا -->
+                <div id="video-placeholder" style="display:flex; justify-content:center; align-items:center; height:100%; flex-direction:column; color:#555;">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                    <p style="margin-top:10px;">اضغط على أحد الحلقات أسفله للتشغيل</p>
+                </div>
+            </div>
+
+            <!-- شبكة الحلقات -->
+            <div class="episodes-wrapper">
+                <h3 style="margin-bottom: 1rem; color: #fff;">قائمة الحلقات (8 حلقات)</h3>
+                <div class="episodes-grid" id="episodes-container">
+                    <!-- سيتم توليد الحلقات بالجافاسكريبت لتسهيل التعديل -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- القصة -->
+    <section id="story" class="container">
+        <div class="section-header">
+            <h2>قصة المسلسل</h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto; color: #ccc; line-height: 1.8;">
+            <p style="margin-bottom: 15px;">
+                بعد وفاة زوجته "أمينة" فجأة، يجد "يوسف" نفسه وحيداً في مواجهة مسؤوليات تربية طفليه "كريمة" و"منصور". 
+                يفتقر يوسف للخبرة في الشؤون المنزلية، لكن القدر يرشده لاكتشاف سلسلة من مقاطع الفيديو التي سجلتها زوجته قبل رحيلها، 
+                لتكون بمثابة دليل إرشادي له.
+            </p>
+            <p>
+                تدور الأحداث في إطار درامي كوميدي، لتسلط الضوء على التحديات اليومية للأبوة، وقوة الرابط الذي يجمع العائلة رغم الغياب.
+            </p>
+        </div>
+    </section>
+
+    <!-- الطاقم -->
+    <section id="cast" style="background-color: var(--bg-card);">
+        <div class="container">
+            <div class="section-header">
+                <h2>طاقم التمثيل</h2>
+            </div>
+            <div class="cast-list">
+                <div class="cast-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/%D9%85%D8%AD%D9%85%D8%AF_%D9%81%D8%B1%D8%A7%D8%AC.png" class="cast-img" alt="محمد فراج">
+                    <span class="cast-name">محمد فراج</span>
+                    <span class="cast-role">يوسف</span>
+                </div>
+                <div class="cast-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/%D8%B1%D9%8A%D9%87%D8%A7%D9%85_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%BA%D9%81%D9%88%D8%B1.png" class="cast-img" alt="ريهام عبد الغفور">
+                    <span class="cast-name">ريهام عبد الغفور</span>
+                    <span class="cast-role">أمينة</span>
+                </div>
+                <div class="cast-item">
+                    <img src="https://media0090.elcinema.com/uploads/_315x420_ab4ca182bc11bdb68f2dc215bf57dc49bd03b49702e977e638816200dde04d9a.jpg" class="cast-img" alt="ريتال عبد العزيز">
+                    <span class="cast-name">ريتال عبد العزيز</span>
+                    <span class="cast-role">كريمة</span>
+                </div>
+                <div class="cast-item">
+                    <img src="https://media0090.elcinema.com/uploads/_640x_6ce9b687df8d34916fe41c49381e199bd9313297f14bf210963e37423c88d5d1.jpg" class="cast-img" alt="علي البيلي">
+                    <span class="cast-name">علي البيلي</span>
+                    <span class="cast-role">منصور</span>
+                </div>
+                <div class="cast-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Tara_Emad%2C_WADA7_-_Mar_26%2C_2021.jpg/250px-Tara_Emad%2C_WADA7_-_Mar_26%2C_2021.jpg" class="cast-img" alt="تارا عماد">
+                    <span class="cast-name">تارا عماد</span>
+                    <span class="cast-role">هويدا</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2025 مسلسل كتالوج</p>
+    </footer>
+
+    <!-- كود الجافاسكريبت -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // ============================================
+            // تعديل أسماء ملفات الفيديو هنا
+            // ============================================
+            // تأكد من أن ملفات الفيديو بجانب ملف HTML هذا
+            // أو ضع المسار الكامل إذا كانت في مجلد، مثال: 'videos/ep1.mp4'
+            
+            const videoFiles = {
+                1: 'videos/ep1.mp4',   // غير هذا لاسم ملف الحلقة 1
+                2: 'videos/ep2.mp4',   // غير هذا لاسم ملف الحلقة 2
+                3: 'videos/ep3.mp4',   // غير هذا لاسم ملف الحلقة 3
+                4: 'videos/ep4.mp4',   // غير هذا لاسم ملف الحلقة 4
+                5: 'videos/ep5.mp4',   // غير هذا لاسم ملف الحلقة 5
+                6: 'videos/ep6.mp4',   // غير هذا لاسم ملف الحلقة 6
+                7: 'videos/ep7.mp4',   // غير هذا لاسم ملف الحلقة 7
+                8: 'videos/ep8.mp4'    // غير هذا لاسم ملف الحلقة 8
+            };
+
+            const episodeTitles = [
+                "البدايه",
+                "اكتشاف الفيديو",
+                "كريمة ومنصور",
+                "يوم دراسي جديد",
+                "ذكريات الماضي",
+                "تحديات العمل",
+                "نصائح أمينة",
+                "النهاية"
+            ];
+
+
+
+            const container = document.getElementById('episodes-container');
+            const videoWrapper = document.getElementById('video-wrapper');
+            const titleDisplay = document.getElementById('ep-title-display');
+            const placeholder = document.getElementById('video-placeholder');
+            const speedBtn = document.getElementById('speed-btn');
+            
+            let currentVideoElement = null;
+            let currentSpeed = 1.0;
+
+            // إنشاء قائمة الحلقات تلقائياً
+            episodeTitles.forEach((title, index) => {
+                const epNum = index + 1;
+                const card = document.createElement('div');
+                card.className = 'ep-card';
+                card.innerHTML = `
+                    <div class="ep-thumb">
+                        <img src="logo/photo.jpg" alt="حلقة ${epNum}">
+                    </div>
+                    <div class="ep-info">
+                        <span class="ep-num">الحلقة ${epNum}</span>
+                        <span class="ep-name">${title}</span>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => loadEpisode(epNum, card));
+                container.appendChild(card);
+            });
+
+            // دالة تحميل وتشغيل الحلقة
+            function loadEpisode(num, cardElement) {
+                // إزالة التظليل من البطاقات الأخرى
+                document.querySelectorAll('.ep-card').forEach(c => c.classList.remove('active'));
+                cardElement.classList.add('active');
+
+                // تحديث العنوان
+                titleDisplay.textContent = `الحلقة ${num}: ${episodeTitles[num-1]}`;
+                
+                // إخفاء العنصر النائب
+                if(placeholder) placeholder.style.display = 'none';
+
+                // إيقاف أي فيديو سابق
+                if (currentVideoElement) {
+                    currentVideoElement.pause();
+                    currentVideoElement.removeAttribute('src'); // تحرير الذاكرة
+                    currentVideoElement.load();
+                    currentVideoElement.remove();
+                }
+
+                // إنشاء عنصر فيديو جديد
+                currentVideoElement = document.createElement('video');
+                currentVideoElement.src = videoFiles[num];
+                currentVideoElement.controls = true;
+                currentVideoElement.autoplay = true;
+                currentVideoElement.controlsList = "nodownload"; // لإخفاء زر التحميل في المتصفحات الحديثة
+                currentVideoElement.playbackRate = currentSpeed; // الحفاظ على السرعة المختارة
+                currentVideoElement.style.width = '100%';
+                currentVideoElement.style.height = '100%';
+                currentVideoElement.style.display = 'block';
+
+                // معالجة أخطاء التحميل
+                currentVideoElement.addEventListener('error', () => {
+                    console.error(`خطأ في تحميل الحلقة ${num}: تأكد من وجود الملف ${videoFiles[num]}`);
+                    placeholder.style.display = 'flex';
+                    placeholder.innerHTML = '<p style="color:#ff4444;">خطأ في تحميل الفيديو. تأكد من اسم الملف.</p>';
+                });
+
+                // إضافة الفيديو للحاوية
+                videoWrapper.appendChild(currentVideoElement);
+
+                // التمرير للمشغل
+                document.getElementById('player').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // دالة التحكم في السرعة
+            speedBtn.addEventListener('click', () => {
+                if (!currentVideoElement) return;
+
+                // تبديل السرعة: 1x -> 1.5x -> 2x -> 0.5x -> 1x
+                if (currentSpeed === 1.0) currentSpeed = 1.5;
+                else if (currentSpeed === 1.5) currentSpeed = 2.0;
+                else if (currentSpeed === 2.0) currentSpeed = 0.5;
+                else currentSpeed = 1.0;
+
+                currentVideoElement.playbackRate = currentSpeed;
+                speedBtn.textContent = currentSpeed + 'x السرعة';
+            });
+
+        });
+    </script>
+</body>
+</html>
